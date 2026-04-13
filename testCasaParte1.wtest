@@ -2,6 +2,66 @@ import casa.*
 
 describe "casa de pepe y julian" {
 
+  test "requerimientos cuenta corriente"{
+
+   casa.cuenta(cuentaCorriente)
+   assert.equals(casa.cuenta(), cuentaCorriente)
+
+   assert.equals(cuentaCorriente.saldo(), 300 )
+   casa.realizarGasto(200)
+   assert.equals(cuentaCorriente.saldo(), 100)
+
+   casa.realizarGasto(400)
+   assert.equals(cuentaCorriente.saldo(), -300)
+   assert.equals(casa.gastosDelMes(), 600)
+
+   casa.cambioDeMes() 
+   assert.equals(casa.gastosDelMes(), 0)
+
+
+  }
+
+  test "requerimientos cuenta gastos"{
+
+    casa.cuenta(cuentaGastos)
+    assert.equals(casa.cuenta(), cuentaGastos)
+
+    assert.equals(cuentaGastos.saldo(),0)
+
+
+    assert.equals(cuentaGastos.costoDeOperacion(), 20)
+
+    cuentaGastos.depositar(1000)
+
+    assert.equals(cuentaGastos.saldo(), 980)
+
+    cuentaGastos.extraer(580)
+    assert.equals(cuentaGastos.saldo(), 400)
+
+    cuentaGastos.extraer(500)    
+    assert.equals(cuentaGastos.saldo(), -100)
+
+    cuentaGastos.depositar(150)
+    assert.equals(cuentaGastos.saldo(),30)
+  
+  }
+
+  test "cuenta gatos caso excepcional"{
+
+    casa.cuenta(cuentaGastos)
+    assert.equals(casa.cuenta(), cuentaGastos)
+
+    assert.equals(cuentaGastos.saldo(),0)
+    assert.throwsException({cuentaGastos.depositar(10)})
+    
+  }
+
+
+
+
+
+
+
   // Descomentar si hiciera falta un metodo para inicializar el ambiente
   // method initialize() {
   // }
